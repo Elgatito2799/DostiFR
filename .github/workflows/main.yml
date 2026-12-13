@@ -7,6 +7,11 @@ on:
     branches: [main]
   workflow_dispatch:
 
+# Avoid two commits racing to publish the same builds branch.
+concurrency:
+  group: dostifr-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 permissions:
   contents: write
 
@@ -27,7 +32,21 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - name: Build and validate
-        run: gradle build
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            echo "Build attempt ${attempt}/3"
+            if gradle --no-daemon build; then
+              exit 0
+            fi
+            if [[ "${attempt}" -lt 3 ]]; then
+              echo "Build failed; retrying in $((attempt * 25)) seconds."
+              sleep $((attempt * 25))
+            fi
+          done
+          echo "Build failed after three attempts."
+          exit 1
 
   publish:
     if: github.event_name != 'pull_request'
@@ -45,7 +64,21 @@ jobs:
         with:
           gradle-version: '8.10.2'
       - name: Build CloudStream plugins and index
-        run: gradle make makePluginsJson
+        shell: bash
+        run: |
+          set -euo pipefail
+          for attempt in 1 2 3; do
+            echo "CloudStream build attempt ${attempt}/3"
+            if gradle --no-daemon make makePluginsJson; then
+              exit 0
+            fi
+            if [[ "${attempt}" -lt 3 ]]; then
+              echo "Build failed; retrying in $((attempt * 25)) seconds."
+              sleep $((attempt * 25))
+            fi
+          done
+          echo "CloudStream build failed after three attempts."
+          exit 1
       - name: Assemble publication
         shell: bash
         run: |
@@ -67,6 +100,10 @@ jobs:
           fi
           echo "Publication contents:"
           ls -lh "$RUNNER_TEMP/dostifr-publish"
+          echo "Repository manifest:"
+          cat "$RUNNER_TEMP/dostifr-publish/repo.json"
+          echo "Plugin index:"
+          cat "$RUNNER_TEMP/dostifr-publish/plugins.json"
       - name: Publish builds branch
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
