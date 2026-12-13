@@ -107,7 +107,7 @@ class MovixProvider : MainAPI() {
     private fun toSearchResponse(el: Element): SearchResponse? {
         val href = el.absUrl("href")
         if (href.isBlank() || (!href.contains("/film") && !href.contains("/serie") && !href.contains("/anime"))) return null
-        val title = el.attr("title").ifBlank { el.selectFirst("img")?.attr("alt") }.ifBlank { el.text().trim() }
+        val title = el.attr("title").ifBlank { el.selectFirst("img")?.attr("alt").orEmpty() }.ifBlank { el.text().trim() }
         if (title.isBlank()) return null
         val poster = el.selectFirst("img")?.let { it.attr("data-src").ifBlank { it.attr("src") } }
         val type = if (href.contains("/serie") || href.contains("/anime")) TvType.TvSeries else TvType.Movie
