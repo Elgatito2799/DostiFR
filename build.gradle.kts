@@ -31,13 +31,17 @@ fun Project.android(configuration: BaseExtension.() -> Unit) =
 subprojects {
     apply(plugin = "com.android.library")
     apply(plugin = "kotlin-android")
-    apply(plugin = "com.lagradost.cloudstream3.gradle")
 
-    cloudstream {
-        setRepo(
-            System.getenv("GITHUB_REPOSITORY")
-                ?: "Elgatito2799/DostiFR"
-        )
+    // Only provider modules are CloudStream plugins. The shared module is
+    // a library imported by providers and must not be packaged as a plugin.
+    if (name != "shared") {
+        apply(plugin = "com.lagradost.cloudstream3.gradle")
+        cloudstream {
+            setRepo(
+                System.getenv("GITHUB_REPOSITORY")
+                    ?: "Elgatito2799/DostiFR"
+            )
+        }
     }
 
     android {
@@ -64,10 +68,8 @@ subprojects {
     }
 
     dependencies {
-        val cloudstream by configurations
         val implementation by configurations
-
-        cloudstream("com.lagradost:cloudstream3:pre-release")
+        implementation("com.lagradost:cloudstream3:pre-release")
         implementation("com.github.recloudstream.cloudstream:library:-SNAPSHOT")
         implementation(kotlin("stdlib"))
         implementation("com.github.Blatzar:NiceHttp:0.4.11")
