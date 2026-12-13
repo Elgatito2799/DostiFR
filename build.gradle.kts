@@ -32,8 +32,7 @@ subprojects {
     apply(plugin = "com.android.library")
     apply(plugin = "kotlin-android")
 
-    // Only provider modules are CloudStream plugins. The shared module is
-    // a library imported by providers and must not be packaged as a plugin.
+    // Provider modules are CloudStream plugins; shared is only an Android library.
     if (name != "shared") {
         apply(plugin = "com.lagradost.cloudstream3.gradle")
         cloudstream {
@@ -69,8 +68,17 @@ subprojects {
 
     dependencies {
         val implementation by configurations
-        implementation("com.lagradost:cloudstream3:pre-release")
+
+        // The CloudStream API library is used by provider code and the shared resolver.
         implementation("com.github.recloudstream.cloudstream:library:-SNAPSHOT")
+
+        // CloudStream's pre-release artifact is a compile-time stub configuration,
+        // not an Android runtime implementation dependency. It is only for plugins.
+        if (name != "shared") {
+            val cloudstream by configurations
+            cloudstream("com.lagradost:cloudstream3:pre-release")
+        }
+
         implementation(kotlin("stdlib"))
         implementation("com.github.Blatzar:NiceHttp:0.4.11")
         implementation("org.jsoup:jsoup:1.18.3")
