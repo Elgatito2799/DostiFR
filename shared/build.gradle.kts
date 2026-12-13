@@ -1,8 +1,2 @@
-version = 1
-cloudstream {
-    language = "fr"
-    description = "Shared domain resolver for DostiFR"
-    authors = listOf("DostiFR")
-    status = 1
-    tvTypes = listOf()
-}
+// Shared Android library used by the provider modules.
+// It is intentionally not configured as a standalone CloudStream plugin.
