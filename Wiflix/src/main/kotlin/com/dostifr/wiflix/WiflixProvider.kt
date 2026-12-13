@@ -99,7 +99,7 @@ class WiflixProvider : MainAPI() {
     private fun toSearch(el: Element): SearchResponse? {
         val href = el.absUrl("href")
         if (href.isBlank()) return null
-        val title = el.attr("title").ifBlank { el.selectFirst("img")?.attr("alt") }.ifBlank { el.text() }
+        val title = el.attr("title").ifBlank { el.selectFirst("img")?.attr("alt").orEmpty() }.ifBlank { el.text() }
         if (title.isBlank()) return null
         val poster = el.selectFirst("img")?.attr("data-src")?.ifBlank { el.selectFirst("img")?.attr("src") }
             ?: el.selectFirst("img")?.attr("src")
