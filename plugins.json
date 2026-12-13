@@ -1,0 +1,122 @@
+[
+    {
+        "fileHash": "sha256-a1535602589fc02f5a159ac11db3c2a69043fb7cc5ed1bce8ea5b2ad04007e9d",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Elgatito2799/DostiFR",
+        "fileSize": 15124,
+        "status": 1,
+        "language": "fr",
+        "authors": [
+            "DostiFR"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 2,
+        "internalName": "Flemmix",
+        "description": "Flemmix \u2014 films et s\u00e9ries VF.",
+        "url": "https://raw.githubusercontent.com/Elgatito2799/DostiFR/builds/Flemmix.cs3",
+        "name": "Flemmix"
+    },
+    {
+        "fileHash": "sha256-a0df980fa9f75cb88eadea346332e339f6581675ac2ea1b255d9d716551b6778",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Elgatito2799/DostiFR",
+        "fileSize": 15104,
+        "status": 1,
+        "language": "fr",
+        "authors": [
+            "DostiFR"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 3,
+        "internalName": "FrenchStream",
+        "description": "French-Stream \u2014 films, s\u00e9ries, animes VF/VOSTFR.",
+        "url": "https://raw.githubusercontent.com/Elgatito2799/DostiFR/builds/FrenchStream.cs3",
+        "name": "FrenchStream"
+    },
+    {
+        "fileHash": "sha256-c0091a120b8c00bd65e85e5ad20198df77ea00d0445a3d506d9db0f717913919",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Elgatito2799/DostiFR",
+        "fileSize": 14805,
+        "status": 1,
+        "language": "fr",
+        "authors": [
+            "DostiFR"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 4,
+        "internalName": "Movix",
+        "description": "Movix \u2014 films et s\u00e9ries VF/VOSTFR. Domaine auto-d\u00e9tect\u00e9 via domains.json.",
+        "url": "https://raw.githubusercontent.com/Elgatito2799/DostiFR/builds/Movix.cs3",
+        "name": "Movix"
+    },
+    {
+        "fileHash": "sha256-ac2c7368d64843699e28ff7f53101730df51ba8c4590315de97b504cd1b00046",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Elgatito2799/DostiFR",
+        "fileSize": 10240,
+        "status": 3,
+        "language": "fr",
+        "authors": [
+            "DostiFR"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 1,
+        "internalName": "Purstream",
+        "description": "Purstream \u2014 statut: non v\u00e9rifi\u00e9.",
+        "url": "https://raw.githubusercontent.com/Elgatito2799/DostiFR/builds/Purstream.cs3",
+        "name": "Purstream"
+    },
+    {
+        "fileHash": "sha256-d7c5a313dcf2721d10997b82ffb3518395149a0596c613a4005541eae1bd788d",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Elgatito2799/DostiFR",
+        "fileSize": 10278,
+        "status": 3,
+        "language": "fr",
+        "authors": [
+            "DostiFR"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 1,
+        "internalName": "StreamCloud",
+        "description": "StreamCloud \u2014 statut: non v\u00e9rifi\u00e9.",
+        "url": "https://raw.githubusercontent.com/Elgatito2799/DostiFR/builds/StreamCloud.cs3",
+        "name": "StreamCloud"
+    },
+    {
+        "fileHash": "sha256-27e5c3a08094fd449a749bfee54f904119d28e89b7af019b82c7369ced4422df",
+        "apiVersion": 1,
+        "repositoryUrl": "https://github.com/Elgatito2799/DostiFR",
+        "fileSize": 14787,
+        "status": 1,
+        "language": "fr",
+        "authors": [
+            "DostiFR"
+        ],
+        "tvTypes": [
+            "Movie",
+            "TvSeries"
+        ],
+        "version": 2,
+        "internalName": "Wiflix",
+        "description": "Wiflix \u2014 films et s\u00e9ries en VF.",
+        "url": "https://raw.githubusercontent.com/Elgatito2799/DostiFR/builds/Wiflix.cs3",
+        "name": "Wiflix"
+    }
+]
