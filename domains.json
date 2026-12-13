@@ -1,0 +1,56 @@
+{
+  "movix": {
+    "primary": "https://movix.dog",
+    "fallbacks": [
+      "https://movix.cash",
+      "https://movix.fun",
+      "https://movix.men",
+      "https://movix.luxe",
+      "https://movix.college",
+      "https://movix.date",
+      "https://movix.golf",
+      "https://movix.chat"
+    ],
+    "portal": "https://movix.online",
+    "lastChecked": "2026-12-12T18:00:00Z",
+    "cacheMinutes": 10
+  },
+  "wiflix": {
+    "primary": "https://wiflix.hair",
+    "fallbacks": [
+      "https://wiflix.top",
+      "https://wiflix.cc"
+    ],
+    "lastChecked": "2026-12-12T18:00:00Z"
+  },
+  "flemmix": {
+    "primary": "https://flemmix.hair",
+    "fallbacks": [
+      "https://flemmix.top"
+    ],
+    "lastChecked": "2026-12-12T18:00:00Z"
+  },
+  "frenchstream": {
+    "primary": "https://fs26.lol",
+    "fallbacks": [
+      "https://fs016.lol",
+      "https://fs16.lol",
+      "https://french-stream.pink",
+      "https://fstream.info"
+    ],
+    "portal": "https://fstream.info",
+    "lastChecked": "2026-12-12T18:00:00Z"
+  },
+  "purstream": {
+    "primary": "https://purstream.tv",
+    "fallbacks": [],
+    "lastChecked": "2026-12-12T18:00:00Z",
+    "status": "unverified"
+  },
+  "streamcloud": {
+    "primary": "https://streamcloud.eu",
+    "fallbacks": [],
+    "lastChecked": "2026-12-12T18:00:00Z",
+    "status": "unverified"
+  }
+}

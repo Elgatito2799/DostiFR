@@ -1,0 +1,8 @@
+{
+  "name": "DostiFR",
+  "description": "Dépôt CloudStream français — Movix, Wiflix, Flemmix, French-Stream. Domaines Movix auto-mis à jour toutes les 6 h.",
+  "manifestVersion": 1,
+  "pluginLists": [
+    "https://raw.githubusercontent.com/Elgatito2799/DostiFR/builds/plugins.json"
+  ]
+}
