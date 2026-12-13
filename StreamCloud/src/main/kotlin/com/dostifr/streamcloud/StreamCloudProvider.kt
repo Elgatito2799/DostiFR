@@ -49,7 +49,7 @@ class StreamCloudProvider : MainAPI() {
     }
     private fun toSearch(el: Element): SearchResponse? {
         val href = el.absUrl("href"); if (href.isBlank()) return null
-        val title = el.attr("title").ifBlank { el.selectFirst("img")?.attr("alt") }.ifBlank { el.text() }
+        val title = el.attr("title").ifBlank { el.selectFirst("img")?.attr("alt").orEmpty() }.ifBlank { el.text() }
         if (title.isBlank()) return null
         return newMovieSearchResponse(title, href, TvType.Movie) { posterUrl = el.selectFirst("img")?.attr("src") }
     }
